@@ -789,14 +789,14 @@ idna = ">=2.0.0"
 
 [[package]]
 name = "fastapi"
-version = "0.165.0"
+version = "0.165.1"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "fastapi-0.165.0-py3-none-any.whl", hash = "sha256:896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b"},
-    {file = "fastapi-0.165.0.tar.gz", hash = "sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"},
+    {file = "fastapi-0.165.1-py3-none-any.whl", hash = "sha256:67064692e45839910709f7d39e1ebaafcc7af022e3b2e1d3a80eea6baceb3c8b"},
+    {file = "fastapi-0.165.1.tar.gz", hash = "sha256:d8c10e536963d61a40379cc9e7e3dc677b4be27061aa4c8b5332dea7ec30c4a8"},
 ]
 
 [package.dependencies]
@@ -2767,4 +2767,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<3.15"
-content-hash = "0e99622f02d8deea9bb3e116eaed608aae57c9a02ddd11b97b4321b46b391148"
+content-hash = "f10e0d0c5341dc922132070a71f1a56e350ddff62c7b4d5b41018b05719bcb41"
