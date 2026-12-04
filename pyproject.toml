@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 name = "taskmanagement_app"
-version = "0.13.5"
+version = "0.13.6"
 description = "A task management application"
 authors = ["Hannes Brandstätter-Müller <hannes.mueller@gmail.com>"]
 readme = "README.md"
@@ -25,7 +25,7 @@ cffi = "2.1.1"
 fastapi = "0.165.1"
 gunicorn = ">=27.0.1,<27.1.0"
 starlette = "1.10.0"
-uvicorn = {version = "0.44.0", extras = ["standard"]}
+uvicorn = {version = "0.55.0", extras = ["standard"]}
 sqlalchemy = "2.1.9"
 pydantic = "2.14.4"
 "pydantic-settings" = "2.16.4"
