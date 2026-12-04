@@ -18,6 +18,7 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Set up Python
+      id: python
       uses: actions/setup-python@v7
       with:
         python-version: '3.15'
@@ -34,7 +35,7 @@ jobs:
       name: Define a cache for the virtual environment based on the dependencies lock file
       with:
         path: ./.venv
-        key: venv-${{ hashFiles('poetry.lock') }}
+        key: venv-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}
 
     - name: Install dependencies
       run: poetry install
@@ -107,6 +108,7 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Set up Python
+      id: python
       uses: actions/setup-python@v7
       with:
         python-version: '3.15'
@@ -123,7 +125,7 @@ jobs:
       name: Define a cache for the virtual environment based on the dependencies lock file
       with:
         path: ./.venv
-        key: venv-${{ hashFiles('poetry.lock') }}
+        key: venv-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}
 
     - name: Install dependencies
       run: poetry install
@@ -149,6 +151,7 @@ jobs:
     - uses: actions/checkout@v7
 
     - name: Set up Python
+      id: python
       uses: actions/setup-python@v7
       with:
         python-version: '3.15'
@@ -165,7 +168,7 @@ jobs:
       name: Define a cache for the virtual environment based on the dependencies lock file
       with:
         path: ./.venv
-        key: venv-${{ hashFiles('poetry.lock') }}
+        key: venv-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('poetry.lock') }}
 
     - name: Install dependencies
       run: poetry install

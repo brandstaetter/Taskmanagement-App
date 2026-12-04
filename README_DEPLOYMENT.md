@@ -35,14 +35,20 @@ sudo chown -R taskapp:taskapp /opt/taskmanagement-app
 
 ## 3) Create the production virtualenv
 
-Use Python 3.13 and create a venv:
+Install Python 3.15 with venv support on the deployment host and make `python3.15`
+available on the self-hosted deploy runner's `PATH`. For a fresh install:
 
 ```bash
-sudo -u taskapp python3.13 -m venv /opt/taskmanagement-app/venv
+sudo -u taskapp python3.15 -m venv /opt/taskmanagement-app/venv
 sudo -u taskapp /opt/taskmanagement-app/venv/bin/python -m pip install --upgrade pip
 ```
 
-Note: the deploy script installs the CI-produced wheel into this venv.
+The deploy script installs the CI-produced wheel into this venv. For an existing
+deployment, coordinate the interpreter switch with the first Python 3.15 deployment:
+stop the service, move the old venv aside for rollback, and create the new venv
+at the original path using the commands above. Do not overwrite or upgrade the
+old venv in place. The workflow checks the venv's interpreter before invoking
+the deploy script.
 
 ## 4) Environment file
 

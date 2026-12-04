@@ -45,6 +45,16 @@ jobs:
           fi
           echo "deploy=true" >> "$GITHUB_OUTPUT"
 
+      - name: Verify deployment Python
+        if: steps.latest.outputs.deploy == 'true'
+        shell: bash
+        run: |
+          python3.15 --version
+          if ! /opt/taskmanagement-app/venv/bin/python -c 'import sys; sys.exit(sys.version_info[:2] != (3, 15))'; then
+            echo "::error::Prepare /opt/taskmanagement-app/venv with Python 3.15 before deploying."
+            exit 1
+          fi
+
       - name: Clean wheel artifact directory
         if: steps.latest.outputs.deploy == 'true'
         shell: bash
@@ -80,7 +90,7 @@ jobs:
 
   smoke-test:
     name: Post-Deploy Smoke Test
-    runs-on: [self-hosted, deploy]
+    runs-on: [self-hosted, linux, deploy]
     needs: [deploy]
     if: needs.deploy.outputs.deployed == 'true'
     timeout-minutes: 10
@@ -90,17 +100,21 @@ jobs:
         with:
           ref: ${{ inputs.commit_sha }}
 
-      - name: Verify Python 3.14
-        run: python3.14 --version
+      - name: Verify Python 3.15
+        id: python
+        run: |
+          python3.15 --version
+          echo "version=$(python3.15 -c 'import platform; print(platform.python_version())')" >> "$GITHUB_OUTPUT"
 
       - name: Install poetry
         run: |
-          python3.14 -m pip install --user poetry
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          poetry_venv="$(mktemp -d "$RUNNER_TEMP/poetry.XXXXXX")"
+          python3.15 -m venv "$poetry_venv"
+          "$poetry_venv/bin/python" -m pip install poetry
+          echo "$poetry_venv/bin" >> "$GITHUB_PATH"
 
       - name: Setup a local virtual environment (if no poetry.toml file)
         run: |
-          poetry env use python3.14
           poetry config virtualenvs.create true --local
           poetry config virtualenvs.in-project true --local
 
@@ -108,10 +122,12 @@ jobs:
         name: Define a cache for the virtual environment based on the dependencies lock file
         with:
           path: ./.venv
-          key: smoke-venv-${{ hashFiles('poetry.lock') }}
+          key: smoke-venv-${{ runner.os }}-${{ runner.arch }}-${{ steps.python.outputs.version }}-${{ hashFiles('poetry.lock') }}
 
       - name: Install dependencies
-        run: poetry install
+        run: |
+          poetry env use python3.15
+          poetry install
 
       - name: Run smoke tests against deployed environment
         env:
