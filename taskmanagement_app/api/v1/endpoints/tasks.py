@@ -20,10 +20,7 @@ from taskmanagement_app.crud.task import (
     reset_task_to_todo,
 )
 from taskmanagement_app.crud.task import start_task as start_task_crud
-from taskmanagement_app.crud.task import (
-    update_task,
-    weighted_random_choice,
-)
+from taskmanagement_app.crud.task import update_task, weighted_random_choice
 from taskmanagement_app.db.models.task import TaskModel, TaskState
 from taskmanagement_app.db.models.user import User
 from taskmanagement_app.db.session import get_db

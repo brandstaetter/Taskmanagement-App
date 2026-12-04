@@ -10,10 +10,7 @@ from taskmanagement_app.core.security import verify_password
 from taskmanagement_app.crud.user import (
     change_user_password as crud_change_user_password,
 )
-from taskmanagement_app.crud.user import (
-    get_all_users,
-    get_user_by_email,
-)
+from taskmanagement_app.crud.user import get_all_users, get_user_by_email
 from taskmanagement_app.crud.user import update_display_name as crud_update_display_name
 from taskmanagement_app.crud.user import update_user_avatar as crud_update_user_avatar
 from taskmanagement_app.db.models.user import User
