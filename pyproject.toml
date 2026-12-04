@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 name = "taskmanagement_app"
-version = "0.13.5"
+version = "0.13.6"
 description = "A task management application"
 authors = ["Hannes Brandstätter-Müller <hannes.mueller@gmail.com>"]
 readme = "README.md"
@@ -12,7 +12,7 @@ license = "MIT"
 packages = [{include = "taskmanagement_app"}]
 
 [tool.poetry.dependencies]
-python = ">=3.14,<3.15"
+python = ">=3.15,<3.16"
 alembic = "1.20.1"
 annotated-types = "0.8.0"
 anyio = "4.16.0"
