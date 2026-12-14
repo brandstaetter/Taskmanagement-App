@@ -90,17 +90,17 @@ jobs:
         with:
           ref: ${{ inputs.commit_sha }}
 
-      - name: Verify Python 3.14
-        run: python3.14 --version
+      - name: Verify Python 3.15
+        run: python3.15 --version
 
       - name: Install poetry
         run: |
-          python3.14 -m pip install --user poetry
+          python3.15 -m pip install --user poetry
           echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Setup a local virtual environment (if no poetry.toml file)
         run: |
-          poetry env use python3.14
+          poetry env use python3.15
           poetry config virtualenvs.create true --local
           poetry config virtualenvs.in-project true --local
 
