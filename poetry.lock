@@ -104,14 +104,14 @@ zookeeper = ["kazoo"]
 
 [[package]]
 name = "argcomplete"
-version = "3.9.1"
+version = "3.9.3"
 description = "Bash tab completion for argparse"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "argcomplete-3.9.1-py3-none-any.whl", hash = "sha256:5bb5a4babbc5d57d2a5a935a3fd2f544f81085ef0102ef47be573f88b5ac2b21"},
-    {file = "argcomplete-3.9.1.tar.gz", hash = "sha256:d69812b827ca8e5fb8fdac2c2732660f23bc5aa79ff2311379ae4d0c547abbe0"},
+    {file = "argcomplete-3.9.3-py3-none-any.whl", hash = "sha256:ef2964bcf8ec0b46015be696bf5fa2ad78e2f3b176163da58a0439f01a11cc3b"},
+    {file = "argcomplete-3.9.3.tar.gz", hash = "sha256:4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"},
 ]
 
 [package.extras]
@@ -2900,4 +2900,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.15,<3.16"
-content-hash = "22e8edd8470a878a2130976b7d098b8bdf22a5f789e46856f9100640e13d1e20"
+content-hash = "20d09da0ff77773f1df973974405793eaee260266bb45fdf8b0c0e1a704b73fc"
