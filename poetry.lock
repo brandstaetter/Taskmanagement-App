@@ -2042,14 +2042,14 @@ testing = ["process-tests", "pytest-xdist", "virtualenv"]
 
 [[package]]
 name = "pytest-gremlins"
-version = "1.17.1"
+version = "1.18.0"
 description = "Fast-first mutation testing for pytest. Let the gremlins loose, see which ones survive."
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "pytest_gremlins-1.17.1-py3-none-any.whl", hash = "sha256:86847f0aa92194281865f9bf2e28ca9b11d6437b3c1a2773be9468e638b7c958"},
-    {file = "pytest_gremlins-1.17.1.tar.gz", hash = "sha256:38af21fad521cf231b1fa327461e75419da898164c10cd17f77737407b5b766e"},
+    {file = "pytest_gremlins-1.18.0-py3-none-any.whl", hash = "sha256:b822f7a24b690b465cbccdbdfa79a20a26d2e7063f3221271c572ab5f8e12e1e"},
+    {file = "pytest_gremlins-1.18.0.tar.gz", hash = "sha256:1b33096a67ac320425b7223b671464b95cb42e5fabe7c9f76ef4204687c8b5f0"},
 ]
 
 [package.dependencies]
