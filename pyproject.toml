@@ -29,7 +29,7 @@ uvicorn = {version = "0.58.0", extras = ["standard"]}
 sqlalchemy = "2.1.10"
 pydantic = "2.14.4"
 "pydantic-settings" = "2.16.4"
-"python-dotenv" = "1.2.4"
+"python-dotenv" = "1.2.5"
 "python-jose" = {version = "3.5.0", extras = ["cryptography"]}
 "python-multipart" = "0.0.37"
 httpx = "0.29.0"
