@@ -28,7 +28,7 @@ starlette = "1.11.2"
 uvicorn = {version = "0.58.0", extras = ["standard"]}
 sqlalchemy = "2.1.10"
 pydantic = "2.14.4"
-"pydantic-settings" = "2.16.4"
+"pydantic-settings" = "2.17.0"
 "python-dotenv" = "1.2.5"
 "python-jose" = {version = "3.5.0", extras = ["cryptography"]}
 "python-multipart" = "0.0.37"
